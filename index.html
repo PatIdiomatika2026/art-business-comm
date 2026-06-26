@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Art of Business Communication · Idiomátika</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B8963E;
+    --gold-light: #D4AF6A;
+    --black: #0A0A0A;
+    --dark: #1A1A1A;
+    --gray-border: #E8E8E8;
+    --gray-bg: #F5F5F5;
+    --white: #FAFAFA;
+    --green: #1A6B3A;
+    --green-bg: #F0FFF5;
+    --green-border: #C8E6C9;
+    --red: #C0392B;
+    --red-bg: #FFF5F5;
+    --red-border: #FFCDD2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .serif { font-family: Georgia, 'Times New Roman', serif; }
+
+  /* ── SCREENS ── */
+  .screen { display: none; min-height: 100vh; flex-direction: column; }
+  .screen.active { display: flex; }
+
+  /* ── LANDING ── */
+  #screen-landing {
+    background: var(--black);
+    color: var(--white);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .landing-inner { max-width: 640px; width: 100%; }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+
+  .gold-line {
+    width: 3rem;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 1.5rem;
+  }
+
+  .landing-title {
+    font-family: Georgia, serif;
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .landing-sub {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #B0B0B0;
+    max-width: 440px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid #1F1F1F;
+    margin: 0 auto 3rem;
+    max-width: 480px;
+  }
+
+  .pillar {
+    padding: 1rem 0.75rem;
+    text-align: center;
+    border-right: 1px solid #1F1F1F;
+  }
+  .pillar:last-child { border-right: none; }
+
+  .pillar-num {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .pillar-name {
+    font-size: 0.8125rem;
+    color: #E0E0E0;
+    font-weight: 500;
+  }
+
+  .btn-gold {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.9rem 2.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  .landing-note {
+    margin-top: 1.25rem;
+    font-size: 0.8125rem;
+    color: #555;
+    letter-spacing: 0.04em;
+  }
+
+  .landing-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #1F1F1F;
+    font-size: 0.75rem;
+    color: #444;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── IDENTIFY ── */
+  #screen-identify { background: var(--white); }
+
+  .page-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--gray-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .page-header-title {
+    font-family: Georgia, serif;
+    font-size: 0.9375rem;
+    color: var(--black);
+  }
+
+  .page-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .form-card { width: 100%; max-width: 480px; }
+
+  .form-section-title {
+    font-family: Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-section-sub {
+    font-size: 0.9375rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .field { margin-bottom: 1.125rem; }
+
+  .field-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 0.5rem;
+  }
+
+  .field-input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--gray-border);
+    background: var(--white);
+    font-family: -apple-system, sans-serif;
+    font-size: 1rem;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .field-input:focus { border-color: var(--gold); }
+
+  .assessment-options { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+
+  .assessment-opt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--gray-border);
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    width: 100%;
+  }
+  .assessment-opt:hover { border-color: var(--gold); }
+  .assessment-opt.selected { border: 2px solid var(--black); background: var(--gray-bg); }
+
+  .opt-left-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 0.2rem;
+  }
+  .opt-left-desc { font-size: 0.8125rem; color: #888; }
+  .opt-day {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-left: 1rem;
+  }
+
+  .error-box {
+    padding: 0.875rem 1rem;
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    font-size: 0.875rem;
+    color: var(--red);
+    margin-bottom: 1rem;
+    display: none;
+  }
+
+  .btn-black {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-black:hover { background: var(--gold); color: var(--black); }
+  .btn-black:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .privacy-note {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: #999;
+    margin-top: 1rem;
+    line-height: 1.5;
+  }
+
+  /* ── QUIZ ── */
+  #screen-quiz { background: var(--white); }
+
+  .progress-bar-track {
+    height: 3px;
+    background: var(--gray-border);
+    flex-shrink: 0;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .quiz-header {
+    padding: 1.125rem 2rem;
+    border-bottom: 1px solid var(--gray-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .quiz-header-left { font-family: Georgia, serif; font-size: 0.9375rem; color: var(--black); }
+
+  .quiz-header-right { display: flex; align-items: center; gap: 1rem; }
+
+  .q-counter { font-size: 0.8125rem; color: #888; }
+
+  .category-badge {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.625rem;
+    color: var(--white);
+  }
+  .cat-grammar { background: #2E4057; }
+  .cat-vocabulary { background: #1A6B3A; }
+  .cat-communication { background: #6B3A1A; }
+
+  .quiz-body {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+    overflow-y: auto;
+  }
+
+  .quiz-inner { width: 100%; max-width: 680px; }
+
+  .q-topic {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.875rem;
+  }
+
+  .reading-box {
+    background: var(--gray-bg);
+    border: 1px solid var(--gray-border);
+    border-left: 3px solid var(--gold);
+    padding: 1.125rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: #2A2A2A;
+    font-style: italic;
+  }
+
+  .q-text {
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    color: var(--black);
+  }
+
+  .options { display: flex; flex-direction: column; gap: 0.625rem; margin-bottom: 1.25rem; }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 0.9375rem 1.125rem;
+    border: 1px solid var(--gray-border);
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    width: 100%;
+    font-size: 0.9375rem;
+    color: var(--black);
+    font-family: -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--gold); background: #FEFCF6; }
+  .option-btn:disabled { cursor: default; }
+
+  .option-btn.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+  .option-btn.incorrect { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+  .option-btn.show-correct { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: -apple-system, sans-serif;
+  }
+
+  .feedback-box {
+    padding: 1rem 1.125rem;
+    margin-bottom: 1.25rem;
+    display: none;
+  }
+  .feedback-box.visible { display: block; }
+  .feedback-box.correct-fb { border: 1px solid var(--green); background: var(--green-bg); }
+  .feedback-box.incorrect-fb { border: 1px solid var(--red); background: var(--red-bg); }
+
+  .fb-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .fb-correct .fb-label { color: var(--green); }
+  .fb-incorrect .fb-label { color: var(--red); }
+
+  .fb-correct-ans {
+    font-size: 0.8125rem;
+    color: #666;
+    margin-bottom: 0.4rem;
+  }
+
+  .fb-text {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #1A1A1A;
+  }
+
+  .next-btn {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: none;
+  }
+  .next-btn.visible { display: block; }
+  .next-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* ── SUBMITTING ── */
+  #screen-submitting {
+    background: var(--white);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+  .submitting-title { font-family: Georgia, serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 0.75rem; }
+  .submitting-sub { font-size: 0.875rem; color: #888; }
+
+  /* ── RESULTS ── */
+  #screen-results { background: var(--white); }
+
+  .results-body {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    overflow-y: auto;
+  }
+
+  .results-inner { width: 100%; max-width: 600px; }
+
+  .results-header { text-align: center; margin-bottom: 2rem; }
+
+  .results-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.625rem;
+  }
+
+  .results-title {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .score-card {
+    text-align: center;
+    padding: 2.25rem;
+    border: 1px solid var(--gray-border);
+    margin-bottom: 1.25rem;
+  }
+
+  .score-big {
+    font-family: Georgia, serif;
+    font-size: 5rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--black);
+  }
+
+  .score-denom { font-size: 0.875rem; color: #888; margin-top: 0.25rem; }
+
+  .score-message {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: #444;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .category-scores {
+    padding: 1.5rem;
+    border: 1px solid var(--gray-border);
+    margin-bottom: 1.25rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 1.125rem;
+  }
+
+  .cat-bar { margin-bottom: 0.875rem; }
+  .cat-bar:last-child { margin-bottom: 0; }
+
+  .cat-bar-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.3rem;
+  }
+
+  .cat-bar-label { font-size: 0.8125rem; color: #444; }
+  .cat-bar-val { font-size: 0.8125rem; font-weight: 700; color: var(--black); }
+
+  .cat-bar-track { height: 4px; background: var(--gray-border); }
+  .cat-bar-fill { height: 100%; background: var(--gold); transition: width 0.6s ease; }
+
+  .comparison-card {
+    border: 1px solid var(--gray-border);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+
+  .comparison-header {
+    background: var(--black);
+    padding: 0.875rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .comp-accent { width: 2px; height: 1.125rem; background: var(--gold); flex-shrink: 0; }
+
+  .comp-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .comparison-body { padding: 1.5rem; }
+
+  .comp-scores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.875rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .comp-score-box {
+    text-align: center;
+    padding: 1rem 0.5rem;
+    border: 1px solid var(--gray-border);
+  }
+
+  .comp-score-box.highlight { background: var(--gray-bg); }
+
+  .comp-num {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .comp-score-box.highlight .comp-num { color: var(--gold); }
+
+  .comp-lbl {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 0.25rem;
+  }
+
+  .comp-sub { font-size: 0.75rem; color: var(--gold); margin-top: 0.2rem; }
+
+  .comp-cats { margin-bottom: 1.25rem; }
+
+  .comp-cat-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gray-border);
+  }
+  .comp-cat-row:last-child { border-bottom: none; }
+
+  .comp-cat-name { font-size: 0.8125rem; color: #444; flex: 1; min-width: 0; }
+  .comp-cat-scores { font-size: 0.8125rem; color: #888; white-space: nowrap; }
+  .comp-cat-arrow { color: #ccc; font-size: 0.75rem; }
+  .comp-cat-post { font-size: 0.8125rem; font-weight: 600; color: var(--black); }
+  .comp-cat-diff { font-size: 0.75rem; font-weight: 700; margin-left: auto; white-space: nowrap; }
+  .diff-pos { color: var(--green); }
+  .diff-neg { color: var(--red); }
+  .diff-zero { color: #888; }
+
+  .comp-message {
+    padding: 1rem 1.125rem;
+    background: var(--gray-bg);
+    border-left: 3px solid var(--gold);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #1A1A1A;
+  }
+
+  .no-pre-box {
+    padding: 1.125rem;
+    border: 1px solid var(--gray-border);
+    background: #FFFBF0;
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+    color: #8B6F2E;
+    line-height: 1.5;
+  }
+
+  .privacy-card {
+    padding: 1rem 1.125rem;
+    background: var(--gray-bg);
+    margin-bottom: 1.5rem;
+    font-size: 0.8125rem;
+    color: #888;
+    line-height: 1.5;
+  }
+
+  .btn-outline {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    background: transparent;
+    color: var(--black);
+    border: 2px solid var(--black);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-outline:hover { background: var(--black); color: var(--white); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .pillars { max-width: 100%; }
+    .pillar-name { font-size: 0.6875rem; }
+    .comp-scores { gap: 0.5rem; }
+    .comp-num { font-size: 1.5rem; }
+    .quiz-header { padding: 1rem; }
+    .quiz-body { padding: 1.5rem 1rem; }
+    .page-header { padding: 1.25rem 1rem; }
+    .assessment-opt { padding: 0.875rem 1rem; }
+    .comp-cat-name { font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 1: LANDING
+═══════════════════════════════════════════ -->
+<section id="screen-landing" class="screen active">
+  <div class="landing-inner">
+    <p class="eyebrow">Idiomátika</p>
+    <div class="gold-line"></div>
+    <p class="eyebrow">Module I · Presentations</p>
+    <h1 class="landing-title serif">The Art of Business<br>Communication</h1>
+    <div class="gold-line"></div>
+    <p class="landing-sub">
+      An intensive Business English course for professionals who lead, negotiate, and present in English — with confidence and precision.
+    </p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-name">Vocabulary</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-name">Structure</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-name">Communication</div>
+      </div>
+    </div>
+    <button class="btn-gold" onclick="showScreen('identify')">Begin Assessment</button>
+    <p class="landing-note">15 questions · Pre-class &amp; Post-class diagnostics</p>
+    <p class="landing-footer">© Idiomátika · All rights reserved</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 2: IDENTIFY
+═══════════════════════════════════════════ -->
+<section id="screen-identify" class="screen">
+  <header class="page-header">
+    <span class="page-header-title serif">The Art of Business Communication</span>
+    <button onclick="showScreen('landing')" style="background:none;border:none;cursor:pointer;font-size:0.8125rem;color:#888;letter-spacing:0.06em;">← Voltar</button>
+  </header>
+  <div class="page-content">
+    <div class="form-card">
+      <div class="gold-line" style="margin:0 0 1.25rem;"></div>
+      <h1 class="form-section-title serif">Identify Yourself</h1>
+      <p class="form-section-sub">
+        Use the same email for both assessments — it is how your progress is tracked between Monday and Friday.
+      </p>
+
+      <div class="field">
+        <label class="field-label" for="input-name">Full Name</label>
+        <input class="field-input" id="input-name" type="text" placeholder="e.g. Ana Beatriz Souza" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="input-email">Email Address</label>
+        <input class="field-input" id="input-email" type="email" placeholder="your@email.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label class="field-label">Select Assessment</label>
+        <div class="assessment-options">
+          <button class="assessment-opt" id="opt-pre" onclick="selectAssessment('pre_class')">
+            <div>
+              <div class="opt-left-title">Pre-Class Diagnostic</div>
+              <div class="opt-left-desc">Assess your baseline knowledge before the lesson.</div>
+            </div>
+            <div class="opt-day">Monday</div>
+          </button>
+          <button class="assessment-opt" id="opt-post" onclick="selectAssessment('post_class')">
+            <div>
+              <div class="opt-left-title">Post-Class Diagnostic</div>
+              <div class="opt-left-desc">Measure your progress after completing the module.</div>
+            </div>
+            <div class="opt-day">Friday</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="error-box" id="identify-error"></div>
+
+      <button class="btn-black" id="btn-start" onclick="startQuiz()">Begin Assessment →</button>
+      <p class="privacy-note">Your data is private. Only you and your instructor can see your results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 3: QUIZ
+═══════════════════════════════════════════ -->
+<section id="screen-quiz" class="screen">
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+  <header class="quiz-header">
+    <span class="quiz-header-left serif">The Art of Business Communication</span>
+    <div class="quiz-header-right">
+      <span class="q-counter" id="q-counter">Question 1 of 15</span>
+      <span class="category-badge" id="q-category-badge">Grammar</span>
+    </div>
+  </header>
+  <div class="quiz-body">
+    <div class="quiz-inner">
+      <p class="q-topic" id="q-topic"></p>
+      <div class="reading-box" id="reading-box" style="display:none;"></div>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="options" id="options-container"></div>
+      <div class="feedback-box" id="feedback-box">
+        <div class="fb-label" id="fb-label"></div>
+        <div class="fb-correct-ans" id="fb-correct-ans" style="display:none;"></div>
+        <div class="fb-text" id="fb-text"></div>
+      </div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 4: SUBMITTING
+═══════════════════════════════════════════ -->
+<section id="screen-submitting" class="screen">
+  <p class="submitting-title serif">Submitting your answers…</p>
+  <p class="submitting-sub">Please wait — do not close this page.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 5: RESULTS
+═══════════════════════════════════════════ -->
+<section id="screen-results" class="screen">
+  <header class="page-header">
+    <span class="page-header-title serif">The Art of Business Communication</span>
+  </header>
+  <div class="results-body">
+    <div class="results-inner">
+
+      <div class="results-header">
+        <div class="gold-line" style="margin:0 auto 1rem;"></div>
+        <p class="results-tag" id="results-tag">Pre-Class Diagnostic · Results</p>
+        <h1 class="results-title serif">Assessment Complete</h1>
+      </div>
+
+      <!-- Total score -->
+      <div class="score-card">
+        <div class="score-big serif" id="score-total">0</div>
+        <div class="score-denom">out of 15</div>
+        <div class="gold-line" style="margin:1.25rem auto;"></div>
+        <p class="score-message" id="score-message"></p>
+      </div>
+
+      <!-- Category scores -->
+      <div class="category-scores">
+        <p class="section-label">Score by Category</p>
+        <div class="cat-bar">
+          <div class="cat-bar-header">
+            <span class="cat-bar-label">Grammar</span>
+            <span class="cat-bar-val" id="score-grammar">0/5</span>
+          </div>
+          <div class="cat-bar-track"><div class="cat-bar-fill" id="bar-grammar" style="width:0%"></div></div>
+        </div>
+        <div class="cat-bar">
+          <div class="cat-bar-header">
+            <span class="cat-bar-label">Vocabulary</span>
+            <span class="cat-bar-val" id="score-vocab">0/5</span>
+          </div>
+          <div class="cat-bar-track"><div class="cat-bar-fill" id="bar-vocab" style="width:0%"></div></div>
+        </div>
+        <div class="cat-bar">
+          <div class="cat-bar-header">
+            <span class="cat-bar-label">Communication Strategy</span>
+            <span class="cat-bar-val" id="score-comm">0/5</span>
+          </div>
+          <div class="cat-bar-track"><div class="cat-bar-fill" id="bar-comm" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Pre/Post comparison (shown only for post_class) -->
+      <div id="comparison-section" style="display:none;">
+        <div class="comparison-card">
+          <div class="comparison-header">
+            <div class="comp-accent"></div>
+            <span class="comp-title">Your Progress: Monday → Friday</span>
+          </div>
+          <div class="comparison-body">
+            <div class="comp-scores">
+              <div class="comp-score-box">
+                <div class="comp-num serif" id="comp-pre-total">—</div>
+                <div class="comp-lbl">Pre-Class</div>
+                <div class="comp-sub">Monday</div>
+              </div>
+              <div class="comp-score-box">
+                <div class="comp-num serif" id="comp-post-total">—</div>
+                <div class="comp-lbl">Post-Class</div>
+                <div class="comp-sub">Friday</div>
+              </div>
+              <div class="comp-score-box highlight">
+                <div class="comp-num serif" id="comp-diff">—</div>
+                <div class="comp-lbl">Improvement</div>
+                <div class="comp-sub" id="comp-pct">—</div>
+              </div>
+            </div>
+
+            <p class="section-label" style="margin-bottom:0.75rem;">Category Improvement</p>
+            <div class="comp-cats" id="comp-cats"></div>
+            <div class="comp-message" id="comp-message"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- No pre-class found -->
+      <div id="no-pre-box" class="no-pre-box" style="display:none;">
+        No Pre-Class Diagnostic was found for your email. Please ensure you used the same email address for both assessments. Contact your instructor if you need assistance.
+      </div>
+
+      <div class="privacy-card">
+        Your results have been securely recorded. Only you and your instructor can access your data.
+      </div>
+
+      <button class="btn-outline" onclick="showScreen('landing')">Return to Home</button>
+    </div>
+  </div>
+</section>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// CONFIGURATION — substitua pela URL do seu Apps Script
+// ═══════════════════════════════════════════════════════════
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzjMur-QAamuyhljz0zDDZhcbVS41knc94s79GGOjbZxhQuToHYSMva7K_DtwkUDzM/exec';
+
+// ═══════════════════════════════════════════════════════════
+// QUESTIONS DATA
+// ═══════════════════════════════════════════════════════════
+const READING_CARLA = "Good morning, everyone. My name is Carla, and I'm responsible for business development at Nexa Solutions. Today, I'm going to briefly introduce our company, explain what we are currently working on, and share how our services helped clients reduce operational costs last year. First, I'll give you some background. Then, I'll present our current projects. Finally, I'll show two results from 2025.";
+
+const READING_RAFAEL = "Hello, everyone. I'm Rafael, and I lead the customer success team at BrightCom. In this short presentation, I'll explain who we are, what we are currently improving, and what we achieved in the last quarter. To begin, I'll give a brief overview of the company. After that, I'll describe our current customer experience project. Finally, I'll share two key results.";
+
+const QUESTIONS = {
+  pre_class: [
+    { n:1, cat:'Grammar', topic:'Simple Present', text:'Choose the best sentence for a professional self-introduction.', reading:null, a:'I am work as a project manager.', b:'I work as a project manager.', c:'I working as a project manager.', d:'I worked as a project manager.', correct:'B', feedback:'Use the Simple Present to talk about your current role, routine, responsibilities, or general professional facts.' },
+    { n:2, cat:'Grammar', topic:'Simple Present — third person', text:'Complete the sentence: "Our company ______ customized solutions for corporate clients."', reading:null, a:'provide', b:'provides', c:'is provide', d:'provided', correct:'B', feedback:'With "our company", use third-person singular in the Simple Present: "provides".' },
+    { n:3, cat:'Grammar', topic:'Present Continuous', text:'Choose the sentence that best describes something happening around now.', reading:null, a:'We develop a new platform this month.', b:'We are developing a new platform this month.', c:'We developed a new platform this month.', d:'We develops a new platform this month.', correct:'B', feedback:'Use the Present Continuous for temporary actions or projects in progress now.' },
+    { n:4, cat:'Grammar', topic:'Simple Past', text:'Complete the sentence: "The company ______ in 2018 to support small businesses."', reading:null, a:'starts', b:'is starting', c:'started', d:'start', correct:'C', feedback:'Use the Simple Past for finished actions in the past, especially with dates like "in 2018".' },
+    { n:5, cat:'Grammar', topic:'Choosing the right tense', text:'Which sentence is best for a company presentation?', reading:null, a:'We are offering consulting services since 2020.', b:'We offer consulting services and started in 2020.', c:'We offered consulting services now.', d:'We are offer consulting services.', correct:'B', feedback:'"We offer" describes the company\'s current activity. "Started" describes a finished past event.' },
+    { n:6, cat:'Vocabulary', topic:'Professional introduction', text:'Which phrase is the most appropriate for introducing your role in a business presentation?', reading:null, a:'I make things in my job.', b:'I am responsible for managing client relationships.', c:'I do some stuff with clients.', d:'I have a work with people.', correct:'B', feedback:'"I am responsible for…" is a clear and professional phrase for describing responsibilities.' },
+    { n:7, cat:'Vocabulary', topic:'Company description', text:'Choose the best phrase to describe what a company does.', reading:null, a:'We are a company that works with things.', b:'We specialize in digital transformation.', c:'We make business happen.', d:'We do many services and products.', correct:'B', feedback:'"We specialize in…" is precise and useful for company presentations.' },
+    { n:8, cat:'Vocabulary', topic:'Slide language / signposting', text:'Which phrase is best to introduce a new slide?', reading:null, a:'Now I will say another thing.', b:"Let's move on to the next point.", c:'Look this.', d:'I go to other slide.', correct:'B', feedback:'"Let\'s move on to…" is a signposting phrase that helps the audience follow your presentation.' },
+    { n:9, cat:'Vocabulary', topic:'Linkers', text:'Choose the best linker to show contrast. "Our product is simple to use. ______, it offers advanced features."', reading:null, a:'However', b:'Also', c:'Because', d:'First', correct:'A', feedback:'"However" introduces contrast between two ideas.' },
+    { n:10, cat:'Vocabulary', topic:'Presentation objective', text:'Which phrase is best for stating the purpose of a presentation?', reading:null, a:"Today, I'm going to talk about our company's growth strategy.", b:'Today, I say growth strategy.', c:'I explain things about company.', d:'Now, I make one presentation.', correct:'A', feedback:'A strong presentation opening tells the audience clearly what the presentation is about.' },
+    { n:11, cat:'Communication Strategy', topic:'Presentation opening', text:"What is the main purpose of Carla's introduction?", reading:READING_CARLA, a:'To negotiate a contract', b:'To introduce herself and organize the presentation', c:'To complain about operational costs', d:'To ask questions about the audience', correct:'B', feedback:'Carla introduces herself, states the purpose, and explains the structure of the presentation.' },
+    { n:12, cat:'Communication Strategy', topic:'Present Continuous recognition', text:'Which sentence uses the Present Continuous?', reading:READING_CARLA, a:'"My name is Carla."', b:'"I\'m responsible for business development."', c:'"We are currently working on…"', d:'"Our services helped clients…"', correct:'C', feedback:'"Are currently working on" describes a project in progress now.' },
+    { n:13, cat:'Communication Strategy', topic:'Simple Past recognition', text:'Which sentence refers to the past?', reading:READING_CARLA, a:'"Today, I\'m going to briefly introduce…"', b:'"First, I\'ll give you some background."', c:'"Our services helped clients reduce operational costs last year."', d:'"Then, I\'ll present our current projects."', correct:'C', feedback:'"Helped" and "last year" show a finished past action.' },
+    { n:14, cat:'Communication Strategy', topic:'Signposting', text:'Which signposting word introduces the final part of the presentation?', reading:READING_CARLA, a:'First', b:'Then', c:'Finally', d:'Currently', correct:'C', feedback:'"Finally" signals the last stage of a presentation.' },
+    { n:15, cat:'Communication Strategy', topic:'Presentation structure', text:'What does Carla do well in this introduction?', reading:READING_CARLA, a:'She gives too many details before the presentation starts.', b:'She avoids explaining the objective.', c:'She gives a clear structure to guide the audience.', d:'She uses only informal language.', correct:'C', feedback:'A good opening helps the audience understand who is speaking, what the topic is, and how the presentation will be organized.' },
+  ],
+  post_class: [
+    { n:1, cat:'Grammar', topic:'Simple Present', text:'Choose the correct sentence for introducing your current job.', reading:null, a:'I manage corporate accounts.', b:'I managing corporate accounts.', c:'I managed corporate accounts now.', d:'I am manage corporate accounts.', correct:'A', feedback:'Use the Simple Present to describe your current role and regular professional responsibilities.' },
+    { n:2, cat:'Grammar', topic:'Simple Present — third person', text:'Complete the sentence: "Our team ______ clients improve their internal communication."', reading:null, a:'help', b:'helps', c:'is help', d:'helped', correct:'B', feedback:'With "our team", use the third-person singular form in the Simple Present: "helps".' },
+    { n:3, cat:'Grammar', topic:'Present Continuous', text:'Which sentence describes a temporary project happening now?', reading:null, a:'We work with international clients.', b:'We are preparing a new onboarding process.', c:'We prepared a new onboarding process in 2024.', d:'We prepares a new onboarding process.', correct:'B', feedback:'Use the Present Continuous for temporary actions and current projects.' },
+    { n:4, cat:'Grammar', topic:'Simple Past', text:'Complete the sentence: "Last year, our company ______ its operations to two new cities."', reading:null, a:'expands', b:'is expanding', c:'expanded', d:'expand', correct:'C', feedback:'"Last year" refers to a finished past time, so use the Simple Past.' },
+    { n:5, cat:'Grammar', topic:'Choosing the right tense', text:'Which sentence combines present activity and past result correctly?', reading:null, a:'We provide training programs and increased client satisfaction last year.', b:'We are provide training programs and increase client satisfaction last year.', c:'We provided training programs now and increase satisfaction.', d:'We are providing usually training programs and increased satisfaction.', correct:'A', feedback:'"Provide" describes current activity. "Increased" describes a finished past result.' },
+    { n:6, cat:'Vocabulary', topic:'Role description', text:'Which phrase sounds more professional?', reading:null, a:'I take care of marketing strategy.', b:'I do marketing stuff.', c:'I am with marketing things.', d:'I make marketing.', correct:'A', feedback:'"Take care of" is acceptable and clear in professional contexts. For a stronger version, use "I am responsible for marketing strategy."' },
+    { n:7, cat:'Vocabulary', topic:'Company focus', text:'Choose the best phrase.', reading:null, a:'We specialize in leadership training for corporate teams.', b:'We work everything with people.', c:'We do many things in companies.', d:'We are a company of business.', correct:'A', feedback:'"We specialize in…" clearly explains the company\'s area of expertise.' },
+    { n:8, cat:'Vocabulary', topic:'Signposting', text:'Which phrase helps transition to another topic?', reading:null, a:"So, next, I'd like to talk about our current projects.", b:'I speak another thing now.', c:'This is other subject.', d:'I change slide.', correct:'A', feedback:'This phrase guides the audience smoothly from one part of the presentation to the next.' },
+    { n:9, cat:'Vocabulary', topic:'Linkers', text:'Choose the best linker to add information. "Our service reduces costs. ______, it improves team productivity."', reading:null, a:'However', b:'In addition', c:'Because', d:'Although', correct:'B', feedback:'"In addition" adds another positive point.' },
+    { n:10, cat:'Vocabulary', topic:'Presentation purpose', text:'Which opening is clearest?', reading:null, a:"In this presentation, I'll introduce our company and explain our main results.", b:"I'm here and I talk company.", c:'My presentation is things about results.', d:'I want say our company.', correct:'A', feedback:'A clear opening tells the audience the topic and objective of the presentation.' },
+    { n:11, cat:'Communication Strategy', topic:'Presentation purpose', text:"What is Rafael's main goal?", reading:READING_RAFAEL, a:'To give a structured company presentation', b:'To ask for a salary increase', c:'To train the audience on grammar', d:'To discuss personal hobbies', correct:'A', feedback:'Rafael introduces himself, presents the topic, and organizes the presentation clearly.' },
+    { n:12, cat:'Communication Strategy', topic:'Present Continuous recognition', text:'Which phrase shows a current project?', reading:READING_RAFAEL, a:'"I lead the customer success team."', b:'"We are currently improving…"', c:'"We achieved in the last quarter."', d:'"I\'ll share two key results."', correct:'B', feedback:'"Are currently improving" shows an action or project happening now.' },
+    { n:13, cat:'Communication Strategy', topic:'Simple Past recognition', text:'Which phrase refers to a finished past result?', reading:READING_RAFAEL, a:'"I lead…"', b:'"We are currently improving…"', c:'"We achieved in the last quarter."', d:'"I\'ll explain…"', correct:'C', feedback:'"Achieved" and "last quarter" refer to a completed past result.' },
+    { n:14, cat:'Communication Strategy', topic:'Signposting', text:'Which phrase is an example of signposting?', reading:READING_RAFAEL, a:'"BrightCom"', b:'"Customer success team"', c:'"After that"', d:'"Last quarter"', correct:'C', feedback:'"After that" helps organize the sequence of ideas.' },
+    { n:15, cat:'Communication Strategy', topic:'Presentation structure', text:"Why is Rafael's introduction effective?", reading:READING_RAFAEL, a:'He speaks without structure.', b:'He tells the audience what to expect.', c:'He avoids mentioning the topic.', d:'He gives all the details immediately.', correct:'B', feedback:'Rafael prepares the audience by explaining the structure of the presentation.' },
+  ]
+};
+
+// ═══════════════════════════════════════════════════════════
+// APP STATE
+// ═══════════════════════════════════════════════════════════
+let state = {
+  studentName: '',
+  studentEmail: '',
+  assessmentType: '',
+  questions: [],
+  currentIndex: 0,
+  answers: [],
+  selectedAnswer: null,
+  answered: false,
+};
+
+// ═══════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════════════════════════
+// IDENTIFY
+// ═══════════════════════════════════════════════════════════
+function selectAssessment(type) {
+  state.assessmentType = type;
+  document.getElementById('opt-pre').classList.toggle('selected', type === 'pre_class');
+  document.getElementById('opt-post').classList.toggle('selected', type === 'post_class');
+}
+
+function showError(msg) {
+  const box = document.getElementById('identify-error');
+  box.textContent = msg;
+  box.style.display = 'block';
+}
+
+function hideError() {
+  document.getElementById('identify-error').style.display = 'none';
+}
+
+function startQuiz() {
+  hideError();
+  const name = document.getElementById('input-name').value.trim();
+  const email = document.getElementById('input-email').value.trim().toLowerCase();
+  const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!name) { showError('Please enter your full name.'); return; }
+  if (!emailRx.test(email)) { showError('Please enter a valid email address.'); return; }
+  if (!state.assessmentType) { showError('Please select an assessment (Monday or Friday).'); return; }
+
+  state.studentName = name;
+  state.studentEmail = email;
+  state.questions = QUESTIONS[state.assessmentType];
+  state.currentIndex = 0;
+  state.answers = [];
+
+  renderQuestion();
+  showScreen('quiz');
+}
+
+// ═══════════════════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════════════════
+function getCategoryClass(cat) {
+  if (cat === 'Grammar') return 'cat-grammar';
+  if (cat === 'Vocabulary') return 'cat-vocabulary';
+  return 'cat-communication';
+}
+
+function renderQuestion() {
+  const q = state.questions[state.currentIndex];
+  const total = state.questions.length;
+  const idx = state.currentIndex;
+
+  state.selectedAnswer = null;
+  state.answered = false;
+
+  // Progress
+  document.getElementById('progress-fill').style.width = ((idx + 1) / total * 100) + '%';
+  document.getElementById('q-counter').textContent = 'Question ' + (idx + 1) + ' of ' + total;
+
+  const badge = document.getElementById('q-category-badge');
+  badge.textContent = q.cat;
+  badge.className = 'category-badge ' + getCategoryClass(q.cat);
+
+  document.getElementById('q-topic').textContent = q.topic;
+
+  // Reading text
+  const readingBox = document.getElementById('reading-box');
+  if (q.reading) {
+    readingBox.textContent = q.reading;
+    readingBox.style.display = 'block';
+  } else {
+    readingBox.style.display = 'none';
+  }
+
+  document.getElementById('q-text').textContent = q.text;
+
+  // Options
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  ['A', 'B', 'C', 'D'].forEach(letter => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.id = 'opt-' + letter;
+    btn.innerHTML = '<span class="opt-letter">' + letter + '</span><span>' + q[letter.toLowerCase()] + '</span>';
+    btn.onclick = () => selectAnswer(letter);
+    container.appendChild(btn);
+  });
+
+  // Feedback
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box';
+  document.getElementById('fb-correct-ans').style.display = 'none';
+
+  // Next button
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.className = 'next-btn';
+  nextBtn.textContent = idx < total - 1 ? 'Next Question →' : 'Submit Assessment →';
+}
+
+function selectAnswer(letter) {
+  if (state.answered) return;
+  state.selectedAnswer = letter;
+  state.answered = true;
+
+  const q = state.questions[state.currentIndex];
+  const isCorrect = letter === q.correct;
+
+  state.answers.push({
+    questionNumber: q.n,
+    category: q.cat,
+    topic: q.topic,
+    selectedAnswer: letter,
+    correctAnswer: q.correct,
+    isCorrect: isCorrect,
+    feedbackShown: q.feedback,
+  });
+
+  // Style options
+  ['A', 'B', 'C', 'D'].forEach(l => {
+    const btn = document.getElementById('opt-' + l);
+    btn.disabled = true;
+    if (l === q.correct) btn.classList.add('show-correct');
+    else if (l === letter && !isCorrect) btn.classList.add('incorrect');
+  });
+
+  // Show feedback
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box visible ' + (isCorrect ? 'correct-fb' : 'incorrect-fb');
+
+  const label = document.getElementById('fb-label');
+  label.className = isCorrect ? 'fb-label fb-correct' : 'fb-label fb-incorrect';
+  label.innerHTML = isCorrect ? '✓ Correct' : '✗ Incorrect';
+
+  if (!isCorrect) {
+    const ca = document.getElementById('fb-correct-ans');
+    ca.textContent = 'Correct answer: ' + q.correct;
+    ca.style.display = 'block';
+  }
+
+  document.getElementById('fb-text').textContent = q.feedback;
+
+  // Show next
+  document.getElementById('next-btn').classList.add('visible');
+}
+
+function nextQuestion() {
+  if (state.currentIndex < state.questions.length - 1) {
+    state.currentIndex++;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  } else {
+    submitAnswers();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// SUBMIT
+// ═══════════════════════════════════════════════════════════
+function calcScores() {
+  const grammar = state.answers.filter(a => a.category === 'Grammar' && a.isCorrect).length;
+  const vocab = state.answers.filter(a => a.category === 'Vocabulary' && a.isCorrect).length;
+  const comm = state.answers.filter(a => a.category === 'Communication Strategy' && a.isCorrect).length;
+  return { grammar, vocab, comm, total: grammar + vocab + comm };
+}
+
+function submitAnswers() {
+  showScreen('submitting');
+  const scores = calcScores();
+
+  const payload = {
+    action: 'submit',
+    fullName: state.studentName,
+    email: state.studentEmail,
+    assessmentType: state.assessmentType,
+    totalScore: scores.total,
+    grammarScore: scores.grammar,
+    vocabularyScore: scores.vocab,
+    communicationScore: scores.comm,
+    answers: JSON.stringify(state.answers),
+    submittedAt: new Date().toISOString(),
+  };
+
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  .then(() => {
+    if (state.assessmentType === 'post_class') {
+      return fetchPreClassScore();
+    }
+    return null;
+  })
+  .then(preData => {
+    showResults(calcScores(), preData);
+  })
+  .catch(() => {
+    showResults(calcScores(), null);
+  });
+}
+
+function fetchPreClassScore() {
+  const url = APPS_SCRIPT_URL + '?action=getPreScore&email=' + encodeURIComponent(state.studentEmail);
+  return fetch(url)
+    .then(r => r.json())
+    .catch(() => null);
+}
+
+// ═══════════════════════════════════════════════════════════
+// RESULTS
+// ═══════════════════════════════════════════════════════════
+function getPersonalizedMessage(total) {
+  if (total >= 13) return 'Outstanding performance. You demonstrate strong command of the language and communication strategies covered in this module.';
+  if (total >= 10) return 'Solid result. You have a good grasp of the core concepts. Focus on refining the areas where you lost points for even sharper performance.';
+  if (total >= 7) return 'Good foundation. You are on the right track. With focused practice on grammar and communication strategy, you will see clear improvement.';
+  if (total >= 4) return "You've identified important gaps. This module will address exactly the areas where you need development — stay engaged and review the concepts carefully.";
+  return 'This is your starting point. The module is designed to bring you from here to confident, professional-level communication. Commit to the process.';
+}
+
+function getComparisonMessage(diff, pct) {
+  if (diff > 5) return 'Exceptional progress — you improved by ' + diff + ' points (+' + pct + '%). This reflects genuine learning and strong engagement with the course material.';
+  if (diff > 2) return 'Clear improvement — a gain of ' + diff + ' points. The course concepts are taking hold. Continue to apply what you have learned in real communication situations.';
+  if (diff > 0) return 'Positive development — you improved by ' + diff + ' point' + (diff > 1 ? 's' : '') + '. Keep building on this momentum.';
+  if (diff === 0) return 'Your score held steady from Monday to Friday. Review the sections where you are still making mistakes — the concepts are there; they need more reinforcement.';
+  return 'Your score dropped slightly. This can happen when we over-think what we have learned. Return to the key concepts from the week and practice applying them naturally.';
+}
+
+function diffClass(d) {
+  return d > 0 ? 'diff-pos' : d < 0 ? 'diff-neg' : 'diff-zero';
+}
+function diffStr(d) { return (d >= 0 ? '+' : '') + d; }
+
+function showResults(scores, preData) {
+  const isPost = state.assessmentType === 'post_class';
+
+  document.getElementById('results-tag').textContent =
+    (isPost ? 'Post-Class Diagnostic' : 'Pre-Class Diagnostic') + ' · Results';
+
+  document.getElementById('score-total').textContent = scores.total;
+  document.getElementById('score-message').textContent = getPersonalizedMessage(scores.total);
+
+  document.getElementById('score-grammar').textContent = scores.grammar + '/5';
+  document.getElementById('score-vocab').textContent = scores.vocab + '/5';
+  document.getElementById('score-comm').textContent = scores.comm + '/5';
+  document.getElementById('bar-grammar').style.width = (scores.grammar / 5 * 100) + '%';
+  document.getElementById('bar-vocab').style.width = (scores.vocab / 5 * 100) + '%';
+  document.getElementById('bar-comm').style.width = (scores.comm / 5 * 100) + '%';
+
+  if (isPost) {
+    if (preData && preData.found) {
+      const pre = preData;
+      const diff = scores.total - pre.totalScore;
+      const pct = pre.totalScore > 0 ? Math.round((diff / pre.totalScore) * 100) : 100;
+
+      document.getElementById('comp-pre-total').textContent = pre.totalScore;
+      document.getElementById('comp-post-total').textContent = scores.total;
+      document.getElementById('comp-diff').textContent = diffStr(diff);
+      document.getElementById('comp-pct').textContent = (pct >= 0 ? '+' : '') + pct + '%';
+
+      const cats = [
+        { name: 'Grammar', pre: pre.grammarScore, post: scores.grammar },
+        { name: 'Vocabulary', pre: pre.vocabularyScore, post: scores.vocab },
+        { name: 'Communication Strategy', pre: pre.communicationScore, post: scores.comm },
+      ];
+
+      document.getElementById('comp-cats').innerHTML = cats.map(c => {
+        const d = c.post - c.pre;
+        return `<div class="comp-cat-row">
+          <span class="comp-cat-name">${c.name}</span>
+          <span class="comp-cat-scores">${c.pre}/5</span>
+          <span class="comp-cat-arrow">→</span>
+          <span class="comp-cat-post">${c.post}/5</span>
+          <span class="comp-cat-diff ${diffClass(d)}">${diffStr(d)}</span>
+        </div>`;
+      }).join('');
+
+      document.getElementById('comp-message').textContent = getComparisonMessage(diff, pct);
+      document.getElementById('comparison-section').style.display = 'block';
+      document.getElementById('no-pre-box').style.display = 'none';
+    } else {
+      document.getElementById('comparison-section').style.display = 'none';
+      document.getElementById('no-pre-box').style.display = 'block';
+    }
+  } else {
+    document.getElementById('comparison-section').style.display = 'none';
+    document.getElementById('no-pre-box').style.display = 'none';
+  }
+
+  showScreen('results');
+}
+</script>
+</body>
+</html>
